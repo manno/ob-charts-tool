@@ -5,6 +5,7 @@ import (
 	"os"
 
 	"github.com/rancher/ob-charts-tool/cmd/groups"
+	loggingcmd "github.com/rancher/ob-charts-tool/cmd/logging"
 	"github.com/rancher/ob-charts-tool/cmd/monitoring"
 	"github.com/rancher/ob-charts-tool/internal/logging"
 
@@ -78,7 +79,9 @@ func init() {
 	}
 
 	// Init groups then load commands that depend on groups
+	rootCmd.AddGroup(&groups.LoggingGroup)
 	rootCmd.AddGroup(&groups.MonitoringGroup)
+	loggingcmd.RegisterLoggingSubcommands(rootCmd)
 	monitoring.RegisterMonitoringSubcommands(rootCmd)
 }
 
